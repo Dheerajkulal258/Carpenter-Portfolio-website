@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard -- DEEPA WOODWORKS{% endblock %}
+
+{% block content %}
+<section class="dash-header">
+  <div class="container">
+    <span class="eyebrow">Welcome, {{ current_user.name.split(' ')[0] }}</span>
+    <h1>Browse the workshop</h1>
+    <p>Explore finished work by section, or see what's newest below.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:8px;">
+  <div class="container">
+    <div class="section-title-row"><h2>Sections</h2></div>
+    <div class="category-card-grid">
+      {% for cat in categories %}
+        <a class="category-card" href="{{ url_for('customer.category_view', slug=cat.slug) }}">
+          <div>
+            <div class="name">{{ cat.name }}</div>
+            <p class="desc">{{ cat.description }}</p>
+          </div>
+          <span class="count">{{ cat.works|length }} PIECE{{ 'S' if cat.works|length != 1 else '' }}</span>
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="section-title-row"><h2>Recently added</h2></div>
+    {% if recent_works %}
+      <div class="work-grid">
+        {% for work in recent_works %}
+          {% include "customer/_work_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">No work has been uploaded yet -- check back soon.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

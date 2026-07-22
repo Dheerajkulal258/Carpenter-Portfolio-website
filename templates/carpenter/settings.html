@@ -1,0 +1,23 @@
+{% extends "carpenter/admin_base.html" %}
+{% block title %}Settings -- DEEPA WOODWORKS{% endblock %}
+
+{% block admin_content %}
+<span class="eyebrow">Account</span>
+<h1>Settings</h1>
+
+<form method="POST" style="max-width:480px;">
+  <div class="field">
+    <label for="business_name">Business name</label>
+    <input type="text" id="business_name" name="business_name" value="{{ admin.business_name }}">
+  </div>
+  <div class="field">
+    <label for="whatsapp_number">WhatsApp number (country code + number, digits only)</label>
+    <input type="text" id="whatsapp_number" name="whatsapp_number" value="{{ admin.whatsapp_number }}" placeholder="919876543210">
+  </div>
+  <div class="field">
+    <label for="new_password">New password (leave blank to keep current)</label>
+    <input type="password" id="new_password" name="new_password">
+  </div>
+  <button type="submit" class="btn btn-primary">Save settings</button>
+</form>
+{% endblock %}

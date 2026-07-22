@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}{{ work.title }} -- DEEPA WOODWORKS{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <a href="{{ url_for('customer.category_view', slug=work.category.slug) }}" class="muted-link" style="display:inline-block;margin-bottom:18px;">&larr; {{ work.category.name }}</a>
+
+    <div class="work-detail-grid">
+      <div class="work-detail-photo">
+        <img src="{{ url_for('static', filename='uploads/' + work.image_filename) }}" alt="{{ work.title }}">
+      </div>
+
+      <div>
+        <div class="cat-label">{{ work.category.name }}</div>
+        <h1>{{ work.title }}</h1>
+        <p>{{ work.description }}</p>
+
+        <div class="spec-list">
+          {% if work.material %}<span class="chip">MATERIAL: {{ work.material }}</span>{% endif %}
+          {% if work.dimensions %}<span class="chip">SIZE: {{ work.dimensions }}</span>{% endif %}
+          <span class="chip">&#9825; {{ work.like_count }} LIKE{{ 'S' if work.like_count != 1 else '' }}</span>
+          <span class="chip">&#128172; {{ work.comment_count }} COMMENT{{ 'S' if work.comment_count != 1 else '' }}</span>
+        </div>
+
+        <div class="action-row">
+          <form method="POST" action="{{ url_for('customer.toggle_like', work_id=work.id) }}">
+            {% if work.liked_by(current_user) %}
+              <button type="submit" class="btn btn-outline">&#9829; Liked</button>
+            {% else %}
+              <button type="submit" class="btn btn-outline">&#9825; Like this work</button>
+            {% endif %}
+          </form>
+        </div>
+
+        <div class="enquiry-box">
+          <h3 style="font-size:1rem;">Interested in something like this?</h3>
+          <form method="POST" action="{{ url_for('customer.enquire', work_id=work.id) }}">
+            <div class="field">
+              <label for="message">Message to the carpenter (optional)</label>
+              <textarea id="message" name="message" rows="3" placeholder="Hi, I'd like something similar for my home..."></textarea>
+              <div style="margin-top:8px;display:flex;align-items:center;gap:10px;">
+                <button type="button" id="suggest-btn" class="btn btn-outline btn-sm">&#10024; Suggest a message</button>
+                <span id="suggest-status" style="font-size:0.85rem;color:var(--ink-soft);"></span>
+              </div>
+            </div>
+            <p style="font-size:0.85rem;color:var(--ink-soft);margin:10px 0 14px;">
+              A link to this work's photo is added automatically, so the carpenter sees exactly what you mean.
+            </p>
+            <button type="submit" class="btn btn-whatsapp btn-block">Send to WhatsApp</button>
+          </form>
+        </div>
+
+        <script>
+          (function () {
+            var suggestBtn = document.getElementById("suggest-btn");
+            var status = document.getElementById("suggest-status");
+            var textarea = document.getElementById("message");
+            if (!suggestBtn) return;
+
+            suggestBtn.addEventListener("click", function () {
+              suggestBtn.disabled = true;
+              status.textContent = "Thinking…";
+
+              fetch("{{ url_for('customer.suggest_message', work_id=work.id) }}", {
+                method: "POST",
+              })
+                .then(function (res) {
+                  if (!res.ok) throw new Error("request failed");
+                  return res.json();
+                })
+                .then(function (data) {
+                  textarea.value = data.message;
+                  status.textContent = "Suggestion added -- feel free to edit it.";
+                })
+                .catch(function () {
+                  status.textContent = "Couldn't get a suggestion, please try again.";
+                })
+                .finally(function () {
+                  suggestBtn.disabled = false;
+                });
+            });
+          })();
+        </script>
+      </div>
+    </div>
+
+    <div class="comment-list" style="max-width:720px;">
+      <h3>Comments</h3>
+      <form method="POST" action="{{ url_for('customer.add_comment', work_id=work.id) }}" style="margin-bottom:20px;">
+        <div class="field">
+          <textarea name="text" rows="2" placeholder="Leave a comment about this piece..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Post comment</button>
+      </form>
+
+      {% for c in comments %}
+        <div class="comment">
+          <span class="who">{{ c.customer.name }}</span>
+          &nbsp;<span class="when">{{ c.created_at.strftime('%d %b %Y, %H:%M') }}</span>
+          <p>{{ c.text }}</p>
+        </div>
+      {% else %}
+        <p style="color:var(--ink-soft);">No comments yet -- be the first.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

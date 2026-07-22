@@ -1,0 +1,16 @@
+<a class="work-card" href="{{ url_for('customer.work_detail', work_id=work.id) }}">
+  <div class="photo-wrap">
+    <img src="{{ url_for('static', filename='uploads/' + work.image_filename) }}" alt="{{ work.title }}">
+    {% if work.material or work.dimensions %}
+      <div class="spec-tag">{{ [work.material, work.dimensions] | select | join(' &middot; ') }}</div>
+    {% endif %}
+  </div>
+  <div class="body">
+    <div class="cat-label">{{ work.category.name }}</div>
+    <h3>{{ work.title }}</h3>
+    <div class="work-meta">
+      <span>&#9825; {{ work.like_count }}</span>
+      <span>&#128172; {{ work.comment_count }}</span>
+    </div>
+  </div>
+</a>

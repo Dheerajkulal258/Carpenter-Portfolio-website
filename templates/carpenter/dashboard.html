@@ -1,0 +1,89 @@
+{% extends "carpenter/admin_base.html" %}
+{% block title %}Admin Dashboard -- DEEPA WOODWORKS{% endblock %}
+
+{% block admin_content %}
+<span class="eyebrow">Overview</span>
+<h1>Dashboard</h1>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="value">{{ works|length }}</div>
+    <div class="label">Works published</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{ total_likes }}</div>
+    <div class="label">Total likes</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{ total_comments }}</div>
+    <div class="label">Total comments</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{ total_enquiries }}</div>
+    <div class="label">WhatsApp enquiries</div>
+  </div>
+</div>
+
+<h3>Performance by work</h3>
+{% if works %}
+<div class="table-scroll" style="margin-bottom:36px;">
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Title</th>
+      <th>Section</th>
+      <th>Likes</th>
+      <th>Comments</th>
+      <th>Enquiries</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for work in works %}
+      <tr>
+        <td>
+          <a href="{{ url_for('static', filename='uploads/' + work.image_filename) }}" target="_blank" rel="noopener" title="Open full photo">
+            <img class="thumb" src="{{ url_for('static', filename='uploads/' + work.image_filename) }}" alt="">
+          </a>
+        </td>
+        <td>{{ work.title }}</td>
+        <td>{{ work.category.name }}</td>
+        <td>&#9825; {{ work.like_count }}</td>
+        <td>&#128172; {{ work.comment_count }}</td>
+        <td>{{ work.enquiry_count }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">No works published yet. <a href="{{ url_for('carpenter.work_add') }}">Add your first one &rarr;</a></div>
+{% endif %}
+
+<h3>Recent WhatsApp enquiries</h3>
+{% if recent_enquiries %}
+<div class="table-scroll">
+<table class="admin-table">
+  <thead>
+    <tr><th>Photo</th><th>Customer</th><th>Message</th><th>When</th></tr>
+  </thead>
+  <tbody>
+    {% for e in recent_enquiries %}
+      <tr>
+        <td>
+          <a href="{{ url_for('static', filename='uploads/' + e.work.image_filename) }}" target="_blank" rel="noopener" title="Open full photo">
+            <img class="thumb" src="{{ url_for('static', filename='uploads/' + e.work.image_filename) }}" alt="{{ e.work.title }}">
+          </a>
+        </td>
+        <td>{{ e.customer.name }}</td>
+        <td>{{ e.message }}</td>
+        <td>{{ e.created_at.strftime('%d %b %Y, %H:%M') }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">No enquiries yet.</div>
+{% endif %}
+{% endblock %}

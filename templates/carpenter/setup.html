@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Set up admin -- DEEPA WOODWORKS{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <span class="eyebrow">First-time setup</span>
+  <h1>Create the carpenter account</h1>
+  <p style="font-size:0.85rem;">This runs once. After this account is created, this setup page will redirect straight to login.</p>
+  <form method="POST">
+    <div class="field">
+      <label for="business_name">Business name</label>
+      <input type="text" id="business_name" name="business_name" placeholder="DEEPA WOODWORKS">
+    </div>
+    <div class="field">
+      <label for="username">Admin username</label>
+      <input type="text" id="username" name="username" required>
+    </div>
+    <div class="field">
+      <label for="whatsapp_number">WhatsApp number (with country code, digits only, e.g. 919876543210)</label>
+      <input type="text" id="whatsapp_number" name="whatsapp_number" placeholder="919876543210">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+    </div>
+    <div class="field">
+      <label for="confirm_password">Confirm password</label>
+      <input type="password" id="confirm_password" name="confirm_password" required>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Create admin account</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "carpenter/admin_base.html" %}
+{% block title %}Manage sections -- DEEPA WOODWORKS{% endblock %}
+
+{% block admin_content %}
+<span class="eyebrow">Sections</span>
+<h1>Manage sections</h1>
+<p>Sections organize your gallery (e.g. Door Design, Window Design, Interior Design).</p>
+
+<div style="display:grid; grid-template-columns: 1fr 1.3fr; gap:40px; align-items:start;">
+  <div>
+    <h3>Add a section</h3>
+    <form method="POST">
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="3"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Add section</button>
+    </form>
+  </div>
+
+  <div>
+    <h3>Existing sections</h3>
+    <table class="admin-table">
+      <thead><tr><th>Name</th><th>Works</th><th></th></tr></thead>
+      <tbody>
+        {% for cat in categories %}
+          <tr>
+            <td>{{ cat.name }}</td>
+            <td>{{ cat.works|length }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('carpenter.category_delete', category_id=cat.id) }}" onsubmit="return confirm('Delete this section and all works inside it?');">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

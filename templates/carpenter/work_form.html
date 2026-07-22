@@ -1,0 +1,50 @@
+{% extends "carpenter/admin_base.html" %}
+{% block title %}{{ 'Edit' if work else 'Add' }} work -- DEEPA WOODWORKS{% endblock %}
+
+{% block admin_content %}
+<span class="eyebrow">{{ 'Edit work' if work else 'New work' }}</span>
+<h1>{{ 'Edit "%s"' % work.title if work else 'Add a work' }}</h1>
+
+<form method="POST" enctype="multipart/form-data" style="max-width:520px;">
+  <div class="field">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ work.title if work else '' }}" required>
+  </div>
+
+  <div class="field">
+    <label for="category_id">Section</label>
+    <select id="category_id" name="category_id" required>
+      {% for cat in categories %}
+        <option value="{{ cat.id }}" {% if work and work.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4">{{ work.description if work else '' }}</textarea>
+  </div>
+
+  <div class="field">
+    <label for="material">Material (optional, e.g. "Teak")</label>
+    <input type="text" id="material" name="material" value="{{ work.material if work else '' }}">
+  </div>
+
+  <div class="field">
+    <label for="dimensions">Dimensions (optional, e.g. "36in x 80in")</label>
+    <input type="text" id="dimensions" name="dimensions" value="{{ work.dimensions if work else '' }}">
+  </div>
+
+  <div class="field">
+    <label for="photo">Photo{{ ' (leave blank to keep current photo)' if work else '' }}</label>
+    <input type="file" id="photo" name="photo" accept="image/*" {{ 'required' if not work else '' }}>
+  </div>
+
+  {% if work %}
+    <img src="{{ url_for('static', filename='uploads/' + work.image_filename) }}" alt="" style="max-width:180px; border-radius:6px; margin-bottom:16px; border:1px solid var(--line);">
+  {% endif %}
+
+  <button type="submit" class="btn btn-primary">{{ 'Save changes' if work else 'Add work' }}</button>
+  <a href="{{ url_for('carpenter.works_list') }}" class="btn btn-outline">Cancel</a>
+</form>
+{% endblock %}

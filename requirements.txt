@@ -1,0 +1,10 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Werkzeug==3.0.3
+
+# Optional: only needed if you set an ANTHROPIC_API_KEY environment variable
+# to power the "Suggest a message" button with real AI-written suggestions.
+# Without it (or without this package installed), that button still works
+# using a built-in template-based suggestion.
+# anthropic==0.39.0

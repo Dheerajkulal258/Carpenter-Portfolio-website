@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} -- DEEPA WOODWORKS{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <a href="{{ url_for('customer.dashboard') }}" class="muted-link" style="display:inline-block;margin-bottom:18px;">&larr; All sections</a>
+    <span class="eyebrow">Section</span>
+    <h1>{{ category.name }}</h1>
+    <p style="max-width:60ch;">{{ category.description }}</p>
+
+    {% if works %}
+      <div class="work-grid" style="margin-top:32px;">
+        {% for work in works %}
+          {% include "customer/_work_card.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">No work in this section yet -- check back soon.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

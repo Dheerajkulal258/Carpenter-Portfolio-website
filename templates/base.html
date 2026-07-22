@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}DEEPA WOODWORKS{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  {% block navbar %}
+  <nav class="navbar">
+    <div class="container">
+      <a class="brand" href="{{ url_for('customer.landing') }}">
+        <span class="mark"></span> DEEPA WOODWORKS
+      </a>
+      <div class="nav-links">
+        {% if current_user.is_authenticated and current_user.get_id().startswith('customer:') %}
+          <a href="{{ url_for('customer.dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('customer.logout') }}">Log out</a>
+        {% else %}
+          <a href="{{ url_for('customer.login') }}">Log in</a>
+          <a href="{{ url_for('customer.register') }}" class="btn btn-primary btn-sm">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+  {% endblock %}
+
+  <main>
+    <div class="container" style="padding-top:18px;">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    {% block content %}{% endblock %}
+  </main>
+
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="container">
+      DEEPA WOODWORKS -- handmade joinery, built to last. &copy; {{ 2026 }}
+    </div>
+  </footer>
+  {% endblock %}
+
+</body>
+</html>

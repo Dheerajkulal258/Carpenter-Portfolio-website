@@ -1,0 +1,56 @@
+{% extends "carpenter/admin_base.html" %}
+{% block title %}Manage works -- DEEPA WOODWORKS{% endblock %}
+
+{% block admin_content %}
+<div class="section-title-row">
+  <div>
+    <span class="eyebrow">All works</span>
+    <h1>Manage works</h1>
+  </div>
+  <a href="{{ url_for('carpenter.work_add') }}" class="btn btn-primary">+ Add work</a>
+</div>
+
+{% if works %}
+<div class="table-scroll">
+<table class="admin-table">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Title</th>
+      <th>Section</th>
+      <th>Likes</th>
+      <th>Comments</th>
+      <th>Added</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for work in works %}
+      <tr>
+        <td>
+          <a href="{{ url_for('static', filename='uploads/' + work.image_filename) }}" target="_blank" rel="noopener" title="Open full photo">
+            <img class="thumb" src="{{ url_for('static', filename='uploads/' + work.image_filename) }}" alt="">
+          </a>
+        </td>
+        <td>{{ work.title }}</td>
+        <td>{{ work.category.name }}</td>
+        <td>{{ work.like_count }}</td>
+        <td>{{ work.comment_count }}</td>
+        <td>{{ work.created_at.strftime('%d %b %Y') }}</td>
+        <td>
+          <div class="row-actions">
+            <a href="{{ url_for('carpenter.work_edit', work_id=work.id) }}" class="btn btn-outline btn-sm">Edit</a>
+            <form method="POST" action="{{ url_for('carpenter.work_delete', work_id=work.id) }}" onsubmit="return confirm('Delete this work? This cannot be undone.');">
+              <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">No works yet. <a href="{{ url_for('carpenter.work_add') }}">Add your first one &rarr;</a></div>
+{% endif %}
+{% endblock %}

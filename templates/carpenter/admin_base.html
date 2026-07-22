@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block navbar %}
+<nav class="navbar">
+  <div class="container">
+    <a class="brand" href="{{ url_for('carpenter.dashboard') }}">
+      <span class="mark"></span> DEEPA WOODWORKS <span style="font-family:var(--font-mono); font-size:0.7rem; color:var(--accent-dark);">/ admin</span>
+    </a>
+    <div class="nav-links">
+      <a href="{{ url_for('customer.landing') }}" target="_blank">View site &#8599;</a>
+      <a href="{{ url_for('carpenter.logout') }}">Log out</a>
+    </div>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="admin-shell">
+  <aside class="admin-sidebar">
+    <a href="{{ url_for('carpenter.dashboard') }}" class="{{ 'active' if request.endpoint == 'carpenter.dashboard' }}">Dashboard</a>
+    <a href="{{ url_for('carpenter.works_list') }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith('carpenter.work') }}">Works</a>
+    <a href="{{ url_for('carpenter.categories') }}" class="{{ 'active' if request.endpoint == 'carpenter.categories' }}">Sections</a>
+    <a href="{{ url_for('carpenter.settings') }}" class="{{ 'active' if request.endpoint == 'carpenter.settings' }}">Settings</a>
+  </aside>
+  <div class="admin-main">
+    {% block admin_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}
+
+{% block footer %}{% endblock %}
