@@ -3,11 +3,11 @@ import os
 
 class Config:
 
-    SECRET_KEY = "your-secret-key"
+    SECRET_KEY = os.environ.get("SECRET_KEY", "your-secret-key")
 
-    MONGO_URI = "mongodb://localhost:27017/carpenter_site"
+    MONGO_URI = os.environ.get("MONGO_URI", "mongodb://localhost:27017/carpenter_site")
 
-    UPLOAD_FOLDER = "uploads"
+    UPLOAD_FOLDER = os.environ.get("UPLOAD_FOLDER", "/tmp")
 
     ALLOWED_EXTENSIONS = {
         "png",
