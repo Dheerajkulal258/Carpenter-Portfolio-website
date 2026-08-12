@@ -28,7 +28,10 @@ def create_app(config_class=Config):
 
     # Seed default categories
     with app.app_context():
-        _seed_default_categories()
+        try:
+            _seed_default_categories()
+        except Exception as e:
+            app.logger.warning(f"Could not seed default categories on startup: {e}")
 
     return app
 
