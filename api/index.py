@@ -9,8 +9,8 @@ from app import app as flask_app
 
 class VercelPathFixMiddleware:
 
-    def __init__(self, app):
-        self.app = app
+    def __init__(self, wsgi_app):
+        self.wsgi_app = wsgi_app
 
     def __call__(self, environ, start_response):
         path = environ.get("PATH_INFO", "")
@@ -20,8 +20,10 @@ class VercelPathFixMiddleware:
             environ["PATH_INFO"] = path[10:] or "/"
         elif path.startswith("/api"):
             environ["PATH_INFO"] = path[4:] or "/"
-        return self.app(environ, start_response)
+        return self.wsgi_app(environ, start_response)
 
 
-app = VercelPathFixMiddleware(flask_app)
+flask_app.wsgi_app = VercelPathFixMiddleware(flask_app.wsgi_app)
+app = flask_app
+
 

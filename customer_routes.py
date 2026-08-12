@@ -56,22 +56,21 @@ def landing():
 
 
 
-    categories=list(
-        mongo.db.categories.find()
-    )
+    try:
+        categories = list(mongo.db.categories.find())
+    except Exception as e:
+        current_app.logger.warning(f"Could not fetch categories: {e}")
+        categories = []
 
-
-
-    featured=list(
-
-        mongo.db.works.find()
-        .sort(
-            "created_at",
-            -1
+    try:
+        featured = list(
+            mongo.db.works.find()
+            .sort("created_at", -1)
+            .limit(6)
         )
-        .limit(6)
-
-    )
+    except Exception as e:
+        current_app.logger.warning(f"Could not fetch featured works: {e}")
+        featured = []
 
 
     return render_template(
